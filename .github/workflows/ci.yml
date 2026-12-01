@@ -48,7 +48,7 @@ jobs:
             ~/.cache/ms-playwright
             ~/.cache/go-build
           key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-      - run: make compose/status
+      - run: sleep 10s
       - run: make load/etc/hosts/redis-cluster
       - run: make test
       - name: Compose diagnostics
