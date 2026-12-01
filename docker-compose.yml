@@ -32,7 +32,7 @@ services:
     image: redis
     command: >
       redis-server --port ${REDIS_CLUSTER_NODE_1_PORT} --cluster-enabled yes --cluster-node-timeout 5000
-      --cluster-config-file nodes.conf --appendonly yes
+      --cluster-config-file nodes.conf --appendonly yes --cluster-bus-port-protected-mode no
       --cluster-announce-ip redis-cluster-node-1 --cluster-announce-port ${REDIS_CLUSTER_NODE_1_PORT}
     ports:
       - "${REDIS_CLUSTER_NODE_1_PORT}:${REDIS_CLUSTER_NODE_1_PORT}"
@@ -46,7 +46,7 @@ services:
     image: redis
     command: >
       redis-server --port ${REDIS_CLUSTER_NODE_2_PORT} --cluster-enabled yes --cluster-node-timeout 5000
-      --cluster-config-file nodes.conf --appendonly yes
+      --cluster-config-file nodes.conf --appendonly yes --cluster-bus-port-protected-mode no
       --cluster-announce-ip redis-cluster-node-2 --cluster-announce-port ${REDIS_CLUSTER_NODE_2_PORT}
     ports:
       - "${REDIS_CLUSTER_NODE_2_PORT}:${REDIS_CLUSTER_NODE_2_PORT}"
@@ -60,7 +60,7 @@ services:
     image: redis
     command: >
       redis-server --port ${REDIS_CLUSTER_NODE_3_PORT} --cluster-enabled yes --cluster-node-timeout 5000
-      --cluster-config-file nodes.conf --appendonly yes
+      --cluster-config-file nodes.conf --appendonly yes --cluster-bus-port-protected-mode no
       --cluster-announce-ip redis-cluster-node-3 --cluster-announce-port ${REDIS_CLUSTER_NODE_3_PORT}
     ports:
       - "${REDIS_CLUSTER_NODE_3_PORT}:${REDIS_CLUSTER_NODE_3_PORT}"
