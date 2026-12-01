@@ -6,11 +6,6 @@ x-redis-node: &redis-node
     sh -ec 'exec redis-server --port "$$REDIS_PORT" --cluster-enabled yes --cluster-node-timeout 5000
     --cluster-config-file nodes.conf --appendonly yes --cluster-bus-port-protected-mode no
     --cluster-announce-ip "$$(hostname)" --cluster-announce-port "$$REDIS_PORT"'
-  healthcheck:
-    test: ["CMD-SHELL", "redis-cli -p $$REDIS_PORT ping | grep -qx PONG"]
-    interval: 2s
-    timeout: 2s
-    retries: 30
 
 services:
   mysql:
@@ -23,11 +18,6 @@ services:
       - MYSQL_DATABASE=testdb
     volumes:
       - ./testdata/schema:/docker-entrypoint-initdb.d
-    healthcheck:
-      test: ["CMD", "mysql", "--protocol=TCP", "-uroot", "testdb", "-e", "SELECT 1"]
-      interval: 2s
-      timeout: 2s
-      retries: 30
   bigquery:
     init: true
     image: ghcr.io/goccy/bigquery-emulator
@@ -36,11 +26,6 @@ services:
       --project=test
     ports:
       - 9050
-    healthcheck:
-      test: ["CMD", "bash", "-c", "echo > /dev/tcp/127.0.0.1/9050"]
-      interval: 2s
-      timeout: 2s
-      retries: 30
   redis-cluster-node-1:
     <<: *redis-node
     hostname: redis-cluster-node-1
@@ -65,20 +50,13 @@ services:
   redis-cluster-init:
     image: redis
     command: >
-      timeout 60 sh -ec '
-      redis-cli --cluster create "$$@" --cluster-replicas 0 --cluster-yes;
-      for address; do
-        until redis-cli -u "redis://$$address" cluster info | grep -q "^cluster_state:ok"; do sleep 1; done;
-      done
-      ' --
+      sh -c "sleep 3 && redis-cli --cluster create
       redis-cluster-node-1:${REDIS_CLUSTER_NODE_1_PORT}
       redis-cluster-node-2:${REDIS_CLUSTER_NODE_2_PORT}
       redis-cluster-node-3:${REDIS_CLUSTER_NODE_3_PORT}
+      --cluster-replicas 0 --cluster-yes"
     depends_on:
-      redis-cluster-node-1:
-        condition: service_healthy
-      redis-cluster-node-2:
-        condition: service_healthy
-      redis-cluster-node-3:
-        condition: service_healthy
+      - redis-cluster-node-1
+      - redis-cluster-node-2
+      - redis-cluster-node-3
     restart: "no"
