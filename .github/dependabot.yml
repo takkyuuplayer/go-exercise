@@ -1,6 +1,15 @@
 version: 2
 
 updates:
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "cron"
+      cronjob: "0 0 1 * *"
+    groups:
+      docker-images:
+        patterns:
+          - "*"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
