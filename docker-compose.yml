@@ -2,6 +2,9 @@ services:
   mysql:
     init: true
     image: mysql
+    depends_on:
+      redis-cluster-init:
+        condition: service_completed_successfully
     ports:
       - 3306
     environment:
