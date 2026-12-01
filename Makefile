@@ -17,7 +17,9 @@ compose/up:
 	$(MAKE) .env
 	docker compose up -d --pull always --build
 	$(MAKE) .env
-	docker compose start --wait --wait-timeout 60 $$(docker compose config --services | grep -vx redis-cluster-init)
+	set -o pipefail; \
+	services=$$(docker compose config --services | grep -vx redis-cluster-init) && \
+	docker compose start --wait --wait-timeout 60 $$services
 
 .PHONY: .env
 .env:
