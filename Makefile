@@ -2,7 +2,7 @@ SHELL:=/bin/bash
 
 # compose のプロジェクト名はディレクトリの basename 由来のため、git worktree を
 # 複数切ると衝突しうる。パスのハッシュを混ぜて worktree ごとに一意にする。
-COMPOSE_PROJECT_NAME:=$(shell basename '$(CURDIR)' | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g')-$(shell printf %s '$(CURDIR)' | shasum | cut -c1-8)
+COMPOSE_PROJECT_NAME?=$(shell basename '$(CURDIR)' | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g')-$(shell printf %s '$(CURDIR)' | shasum | cut -c1-8)
 export COMPOSE_PROJECT_NAME
 
 GOIMPORTS:=go run golang.org/x/tools/cmd/goimports@latest
@@ -17,7 +17,7 @@ compose/up:
 	$(MAKE) .env
 	docker compose up -d --pull always --build
 	$(MAKE) .env
-	docker compose start --wait --wait-timeout 60 mysql bigquery redis-cluster-node-{1,2,3}
+	docker compose start --wait --wait-timeout 60 $$(docker compose config --services | grep -vx redis-cluster-init)
 
 .PHONY: .env
 .env:
@@ -25,11 +25,6 @@ compose/up:
 	MYSQL_PORT=$$(docker compose port mysql 3306 2>/dev/null | cut -d: -f2) \
 	BIGQUERY_PORT=$$(docker compose port bigquery 9050 2>/dev/null | cut -d: -f2) \
 	envsubst < .env.template > .env
-
-.PHONY: compose/diagnostics
-compose/diagnostics:
-	-docker compose ps -a
-	docker compose logs --no-color --tail 200
 
 compose/down:
 	docker compose down --remove-orphans
