@@ -7,7 +7,7 @@ x-redis-node: &redis-node
     --cluster-config-file nodes.conf --appendonly yes --cluster-bus-port-protected-mode no
     --cluster-announce-ip "$$(hostname)" --cluster-announce-port "$$REDIS_PORT"'
   healthcheck:
-    test: ["CMD-SHELL", "redis-cli -p $$REDIS_PORT cluster info | grep -q '^cluster_state:ok'"]
+    test: ["CMD-SHELL", "redis-cli -p $$REDIS_PORT ping | grep -qx PONG"]
     interval: 2s
     timeout: 2s
     retries: 30
@@ -65,13 +65,20 @@ services:
   redis-cluster-init:
     image: redis
     command: >
-      sh -c "sleep 3 && redis-cli --cluster create
+      timeout 60 sh -ec '
+      redis-cli --cluster create "$$@" --cluster-replicas 0 --cluster-yes;
+      for address; do
+        until redis-cli -u "redis://$$address" cluster info | grep -q "^cluster_state:ok"; do sleep 1; done;
+      done
+      ' --
       redis-cluster-node-1:${REDIS_CLUSTER_NODE_1_PORT}
       redis-cluster-node-2:${REDIS_CLUSTER_NODE_2_PORT}
       redis-cluster-node-3:${REDIS_CLUSTER_NODE_3_PORT}
-      --cluster-replicas 0 --cluster-yes"
     depends_on:
-      - redis-cluster-node-1
-      - redis-cluster-node-2
-      - redis-cluster-node-3
+      redis-cluster-node-1:
+        condition: service_healthy
+      redis-cluster-node-2:
+        condition: service_healthy
+      redis-cluster-node-3:
+        condition: service_healthy
     restart: "no"
