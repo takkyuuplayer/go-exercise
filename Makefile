@@ -2,7 +2,7 @@ SHELL:=/bin/bash
 
 # compose のプロジェクト名はディレクトリの basename 由来のため、git worktree を
 # 複数切ると衝突しうる。パスのハッシュを混ぜて worktree ごとに一意にする。
-COMPOSE_PROJECT_NAME?=$(shell basename '$(CURDIR)' | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g')-$(shell printf %s '$(CURDIR)' | shasum | cut -c1-8)
+COMPOSE_PROJECT_NAME:=$(shell basename '$(CURDIR)' | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g')-$(shell printf %s '$(CURDIR)' | shasum | cut -c1-8)
 export COMPOSE_PROJECT_NAME
 
 GOIMPORTS:=go run golang.org/x/tools/cmd/goimports@latest
