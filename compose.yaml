@@ -1,6 +1,6 @@
 x-redis-node: &redis-node
   init: true
-  image: redis
+  image: redis:8.12.0@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
   command: >
     sh -ec 'exec docker-entrypoint.sh redis-server --port "$$REDIS_PORT" --cluster-enabled yes --cluster-node-timeout 5000
     --cluster-config-file nodes.conf --appendonly yes --cluster-bus-port-protected-mode no
@@ -9,7 +9,7 @@ x-redis-node: &redis-node
 services:
   mysql:
     init: true
-    image: mysql
+    image: mysql:26.10.0@sha256:9092489f49fb59c4ba6c1425c6a59f71f864f24bf4339a5a26b718adc7a8b343
     ports:
       - 3306
     environment:
@@ -19,8 +19,7 @@ services:
       - ./testdata/schema:/docker-entrypoint-initdb.d
   bigquery:
     init: true
-    image: ghcr.io/goccy/bigquery-emulator
-    platform: linux/amd64
+    image: ghcr.io/goccy/bigquery-emulator:0.8.1@sha256:f4e428d265a93dc5ce36c294e1c584c7c9b384117d47ab8ddbb63d8d50b7f393
     command: |
       --project=test
     ports:
@@ -47,7 +46,7 @@ services:
     ports:
       - "${REDIS_CLUSTER_NODE_3_PORT}:${REDIS_CLUSTER_NODE_3_PORT}"
   redis-cluster-init:
-    image: redis
+    image: redis:8.12.0@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
     command: >
       sh -c "sleep 3 && redis-cli --cluster create
       redis-cluster-node-1:${REDIS_CLUSTER_NODE_1_PORT}

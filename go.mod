@@ -1,6 +1,6 @@
 module github.com/takkyuuplayer/go-exercise
 
-go 1.27.0
+go 1.27
 
 require (
 	cloud.google.com/go/bigquery v1.86.1

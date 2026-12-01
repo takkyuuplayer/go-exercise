@@ -15,7 +15,7 @@ TPARAGEN:=go run github.com/sho-hata/tparagen/cmd/tparagen@latest
 compose/up:
 	bin/find-free-ports.sh > .env.ports
 	$(MAKE) .env
-	docker compose up -d --pull always --build
+	docker compose up -d --build
 	$(MAKE) .env
 
 .PHONY: .env
