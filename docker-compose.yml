@@ -1,3 +1,11 @@
+x-redis-node: &redis-node
+  init: true
+  image: redis
+  command: >
+    sh -ec 'exec docker-entrypoint.sh redis-server --port "$$REDIS_PORT" --cluster-enabled yes --cluster-node-timeout 5000
+    --cluster-config-file nodes.conf --appendonly yes --cluster-bus-port-protected-mode no
+    --cluster-announce-ip "$$(hostname)" --cluster-announce-port "$$REDIS_PORT"'
+
 services:
   mysql:
     init: true
@@ -18,30 +26,24 @@ services:
     ports:
       - 9050
   redis-cluster-node-1:
-    init: true
-    image: redis
-    command: >
-      redis-server --port ${REDIS_CLUSTER_NODE_1_PORT} --cluster-enabled yes --cluster-node-timeout 5000
-      --cluster-config-file nodes.conf --appendonly yes
-      --cluster-announce-ip redis-cluster-node-1 --cluster-announce-port ${REDIS_CLUSTER_NODE_1_PORT}
+    <<: *redis-node
+    hostname: redis-cluster-node-1
+    environment:
+      REDIS_PORT: ${REDIS_CLUSTER_NODE_1_PORT}
     ports:
       - "${REDIS_CLUSTER_NODE_1_PORT}:${REDIS_CLUSTER_NODE_1_PORT}"
   redis-cluster-node-2:
-    init: true
-    image: redis
-    command: >
-      redis-server --port ${REDIS_CLUSTER_NODE_2_PORT} --cluster-enabled yes --cluster-node-timeout 5000
-      --cluster-config-file nodes.conf --appendonly yes
-      --cluster-announce-ip redis-cluster-node-2 --cluster-announce-port ${REDIS_CLUSTER_NODE_2_PORT}
+    <<: *redis-node
+    hostname: redis-cluster-node-2
+    environment:
+      REDIS_PORT: ${REDIS_CLUSTER_NODE_2_PORT}
     ports:
       - "${REDIS_CLUSTER_NODE_2_PORT}:${REDIS_CLUSTER_NODE_2_PORT}"
   redis-cluster-node-3:
-    init: true
-    image: redis
-    command: >
-      redis-server --port ${REDIS_CLUSTER_NODE_3_PORT} --cluster-enabled yes --cluster-node-timeout 5000
-      --cluster-config-file nodes.conf --appendonly yes
-      --cluster-announce-ip redis-cluster-node-3 --cluster-announce-port ${REDIS_CLUSTER_NODE_3_PORT}
+    <<: *redis-node
+    hostname: redis-cluster-node-3
+    environment:
+      REDIS_PORT: ${REDIS_CLUSTER_NODE_3_PORT}
     ports:
       - "${REDIS_CLUSTER_NODE_3_PORT}:${REDIS_CLUSTER_NODE_3_PORT}"
   redis-cluster-init:

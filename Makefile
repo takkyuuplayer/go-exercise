@@ -25,6 +25,11 @@ compose/up:
 	BIGQUERY_PORT=$$(docker compose port bigquery 9050 2>/dev/null | cut -d: -f2) \
 	envsubst < .env.template > .env
 
+.PHONY: compose/diagnose
+compose/diagnose:
+	-docker compose ps -a
+	docker compose logs --no-color --tail 200
+
 compose/down:
 	docker compose down --remove-orphans
 	@rm -f .env .env.ports
