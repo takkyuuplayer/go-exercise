@@ -35,8 +35,6 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    env:
-      COMPOSE_PROJECT_NAME: go-exercise-ci
     steps:
       - uses: actions/checkout@v7
       - run: make compose/up
@@ -52,7 +50,5 @@ jobs:
           key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
       - run: make load/etc/hosts/redis-cluster
       - run: make test
-      - run: docker compose ps -a
-        if: always()
-      - run: docker compose logs --no-color --tail 200
+      - run: make diagnose
         if: failure()
