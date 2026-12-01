@@ -1,9 +1,8 @@
 x-redis-node: &redis-node
   init: true
   image: redis
-  user: redis
   command: >
-    sh -ec 'exec redis-server --port "$$REDIS_PORT" --cluster-enabled yes --cluster-node-timeout 5000
+    sh -ec 'exec docker-entrypoint.sh redis-server --port "$$REDIS_PORT" --cluster-enabled yes --cluster-node-timeout 5000
     --cluster-config-file nodes.conf --appendonly yes --cluster-bus-port-protected-mode no
     --cluster-announce-ip "$$(hostname)" --cluster-announce-port "$$REDIS_PORT"'
 
