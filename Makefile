@@ -17,7 +17,7 @@ compose/up:
 	$(MAKE) .env
 	docker compose up -d --pull always --build
 	$(MAKE) .env
-	docker compose start --wait --wait-timeout 60 redis-cluster-node-{1,2,3}
+	docker compose start --wait --wait-timeout 60 mysql bigquery redis-cluster-node-{1,2,3}
 
 .PHONY: .env
 .env:

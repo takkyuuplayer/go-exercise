@@ -9,6 +9,11 @@ services:
       - MYSQL_DATABASE=testdb
     volumes:
       - ./testdata/schema:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysql", "--protocol=TCP", "-uroot", "testdb", "-e", "SELECT 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
   bigquery:
     init: true
     image: ghcr.io/goccy/bigquery-emulator
@@ -17,6 +22,11 @@ services:
       --project=test
     ports:
       - 9050
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo > /dev/tcp/127.0.0.1/9050"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
   redis-cluster-node-1:
     init: true
     image: redis
