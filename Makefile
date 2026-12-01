@@ -5,9 +5,9 @@ SHELL:=/bin/bash
 COMPOSE_PROJECT_NAME:=$(shell basename '$(CURDIR)' | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g')-$(shell printf %s '$(CURDIR)' | shasum | cut -c1-8)
 export COMPOSE_PROJECT_NAME
 
-GOIMPORTS:=go tool goimports
-GOLANGCI_LINT:=go tool golangci-lint
-TPARAGEN:=go tool tparagen
+GOIMPORTS:=go run golang.org/x/tools/cmd/goimports@latest
+GOLANGCI_LINT:=go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
+TPARAGEN:=go run github.com/sho-hata/tparagen/cmd/tparagen@latest
 
 # .env は 2 回生成する:
 #  up 前 … redis のポート変数を .env に埋めて compose の変数補間に渡すため

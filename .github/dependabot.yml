@@ -22,14 +22,6 @@ updates:
   - package-ecosystem: "gomod"
     directories:
       - "**/*"
-    allow:
-      - dependency-type: "direct"
-      - dependency-name: "github.com/golangci/golangci-lint/v2"
-        dependency-type: "all"
-      - dependency-name: "github.com/sho-hata/tparagen"
-        dependency-type: "all"
-      - dependency-name: "golang.org/x/tools"
-        dependency-type: "all"
     schedule:
       interval: "cron"
       cronjob: "0 0 1 * *"
