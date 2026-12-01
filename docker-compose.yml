@@ -26,6 +26,11 @@ services:
       --cluster-announce-ip redis-cluster-node-1 --cluster-announce-port ${REDIS_CLUSTER_NODE_1_PORT}
     ports:
       - "${REDIS_CLUSTER_NODE_1_PORT}:${REDIS_CLUSTER_NODE_1_PORT}"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -p ${REDIS_CLUSTER_NODE_1_PORT} cluster info | grep -q '^cluster_state:ok'"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
   redis-cluster-node-2:
     init: true
     image: redis
@@ -35,6 +40,11 @@ services:
       --cluster-announce-ip redis-cluster-node-2 --cluster-announce-port ${REDIS_CLUSTER_NODE_2_PORT}
     ports:
       - "${REDIS_CLUSTER_NODE_2_PORT}:${REDIS_CLUSTER_NODE_2_PORT}"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -p ${REDIS_CLUSTER_NODE_2_PORT} cluster info | grep -q '^cluster_state:ok'"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
   redis-cluster-node-3:
     init: true
     image: redis
@@ -44,6 +54,11 @@ services:
       --cluster-announce-ip redis-cluster-node-3 --cluster-announce-port ${REDIS_CLUSTER_NODE_3_PORT}
     ports:
       - "${REDIS_CLUSTER_NODE_3_PORT}:${REDIS_CLUSTER_NODE_3_PORT}"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -p ${REDIS_CLUSTER_NODE_3_PORT} cluster info | grep -q '^cluster_state:ok'"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
   redis-cluster-init:
     image: redis
     command: >

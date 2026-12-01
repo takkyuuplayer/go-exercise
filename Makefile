@@ -17,6 +17,7 @@ compose/up:
 	$(MAKE) .env
 	docker compose up -d --pull always --build
 	$(MAKE) .env
+	docker compose start --wait --wait-timeout 60 redis-cluster-node-{1,2,3}
 
 .PHONY: .env
 .env:
@@ -24,6 +25,13 @@ compose/up:
 	MYSQL_PORT=$$(docker compose port mysql 3306 2>/dev/null | cut -d: -f2) \
 	BIGQUERY_PORT=$$(docker compose port bigquery 9050 2>/dev/null | cut -d: -f2) \
 	envsubst < .env.template > .env
+
+.PHONY: compose/status compose/logs
+compose/status:
+	docker compose ps -a
+
+compose/logs:
+	docker compose logs --no-color --tail 200
 
 compose/down:
 	docker compose down --remove-orphans
