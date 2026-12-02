@@ -22,6 +22,10 @@ updates:
   - package-ecosystem: "gomod"
     directories:
       - "**/*"
+    allow:
+      - dependency-type: "direct"
+      - dependency-name: "github.com/sho-hata/tparagen"
+        dependency-type: "all"
     schedule:
       interval: "cron"
       cronjob: "0 0 1 * *"

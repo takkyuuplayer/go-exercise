@@ -7,7 +7,7 @@ export COMPOSE_PROJECT_NAME
 
 GOIMPORTS:=go run golang.org/x/tools/cmd/goimports@latest
 GOLANGCI_LINT:=go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
-TPARAGEN:=go run github.com/sho-hata/tparagen/cmd/tparagen@latest
+TPARAGEN:=go tool -modfile=tools/go.mod tparagen
 
 # .env は 2 回生成する:
 #  up 前 … redis のポート変数を .env に埋めて compose の変数補間に渡すため
