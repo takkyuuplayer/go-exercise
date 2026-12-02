@@ -18,6 +18,15 @@ jobs:
         with:
           go-version-file: "go.mod"
           check-latest: true
+          cache-dependency-path: |
+            go.sum
+            tools/go.sum
+      - uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/go-exercise
+          key: ${{ runner.os }}-${{ runner.arch }}-golangci-lint-${{ hashFiles('compose.tools.yaml') }}-${{ hashFiles('.golangci.yml', 'go.sum') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-golangci-lint-${{ hashFiles('compose.tools.yaml') }}-
       - name: go fmt .
         run: |
           make fmt
@@ -30,9 +39,11 @@ jobs:
         run: |
           go mod tidy
           go mod download
+          go -C tools mod tidy
+          go -C tools mod download
           git diff --exit-code
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9.3.0
+        run: make golangci-lint
 
   test:
     runs-on: ubuntu-26.04-arm
@@ -49,7 +60,7 @@ jobs:
             ~/.cache/ms-playwright-go
             ~/.cache/ms-playwright
             ~/.cache/go-build
-          key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('**/go.sum') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('go.sum') }}
       - name: Install Chromium dependencies
         run: go run github.com/mxschmitt/playwright-go/cmd/playwright install --with-deps chromium
       - run: sleep 10s

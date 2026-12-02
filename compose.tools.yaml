@@ -1,0 +1,15 @@
+services:
+  golangci-lint:
+    image: golangci/golangci-lint:v2.15.0@sha256:fbfcfd12a6f8d7f1b97b3362ca80fc2a244d46863148c73cb88e7793af96c481
+    entrypoint: [golangci-lint]
+    network_mode: bridge
+    working_dir: /app
+    user: "${LINT_UID:?}:${LINT_GID:?}"
+    environment:
+      HOME: /tmp
+      GOCACHE: /cache/go-build
+      GOMODCACHE: /cache/go-mod
+      GOLANGCI_LINT_CACHE: /cache/golangci-lint
+    volumes:
+      - .:/app
+      - "${LINT_CACHE_DIR:?}:/cache"
