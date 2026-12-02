@@ -5,7 +5,7 @@ SHELL:=/bin/bash
 COMPOSE_PROJECT_NAME:=$(shell basename '$(CURDIR)' | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g')-$(shell printf %s '$(CURDIR)' | shasum | cut -c1-8)
 export COMPOSE_PROJECT_NAME
 
-GOLANGCI_LINT:=bin/golangci-lint.sh
+GOLANGCI_LINT:=golangci-lint
 TPARAGEN:=go tool tparagen
 
 # .env は 2 回生成する:
