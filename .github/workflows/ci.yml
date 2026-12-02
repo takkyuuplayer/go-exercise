@@ -18,9 +18,6 @@ jobs:
         with:
           go-version-file: "go.mod"
           check-latest: true
-          cache-dependency-path: |
-            go.sum
-            tools/go.sum
       - uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/go-exercise
@@ -38,9 +35,6 @@ jobs:
       - name: go mod
         run: |
           go mod tidy
-          go mod download
-          go -C tools mod tidy
-          go -C tools mod download
           git diff --exit-code
       - name: golangci-lint
         run: make golangci-lint

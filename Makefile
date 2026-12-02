@@ -6,7 +6,7 @@ COMPOSE_PROJECT_NAME:=$(shell basename '$(CURDIR)' | tr '[:upper:]' '[:lower:]' 
 export COMPOSE_PROJECT_NAME
 
 GOLANGCI_LINT:=bin/golangci-lint.sh
-TPARAGEN:=GOWORK=off go tool -modfile=tools/go.mod tparagen
+TPARAGEN:=go tool tparagen
 
 # .env は 2 回生成する:
 #  up 前 … redis のポート変数を .env に埋めて compose の変数補間に渡すため
