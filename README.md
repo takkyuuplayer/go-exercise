@@ -2,66 +2,66 @@
 
 ![CI](https://github.com/takkyuuplayer/go-exercise/actions/workflows/ci.yml/badge.svg)
 
-Go の文法やライブラリの使い方を、テストで試すためのリポジトリです。
-`tour/` に言語の基礎、`test/` にライブラリや外部サービスの使用例があります。
+This repository explores Go syntax and libraries through tests.
+`tour/` covers language fundamentals, and `test/` contains examples of libraries and external services.
 
-## 準備
+## Setup
 
-- [mise](https://mise.jdx.dev/getting-started.html) をインストールし、シェルで有効にする
-- 全テストを実行する場合は、Docker と Docker Compose を起動できるようにする
-- サービス起動用に `bash`、`make`、`envsubst`、`lsof`、`shasum` を用意する
+- Install [mise](https://mise.jdx.dev/getting-started.html) and activate it in your shell.
+- Install and start Docker with Docker Compose to run the full test suite.
+- Make sure `bash`, `make`, `envsubst`, `lsof`, and `shasum` are available for service setup.
 
-リポジトリのルートで Go とローカル用の golangci-lint をインストールします。
+From the repository root, install Go and golangci-lint for local development:
 
 ```sh
 mise install go golangci-lint
 ```
 
-言語の基礎だけなら、次のコマンドで試せます。
+To try the language fundamentals, run:
 
 ```sh
 go test ./tour
 ```
 
-## 全テストの実行
+## Run the full test suite
 
-初回は Chromium とその実行に必要な依存をインストールします。
+Before the first run, install Chromium and its system dependencies:
 
 ```sh
 go run github.com/mxschmitt/playwright-go/cmd/playwright install --with-deps chromium
 ```
 
-Redis クラスタの接続先を解決するため、初回のみ `/etc/hosts` に名前を追加します。
-この操作には `sudo` を使います。
+Once per machine, add the Redis cluster hostnames to `/etc/hosts`.
+This command uses `sudo`:
 
 ```sh
 make load/etc/hosts/redis-cluster
 ```
 
-MySQL、BigQuery emulator、Redis クラスタを起動します。
-接続情報を含む `.env` は自動で生成されます。
+Start MySQL, the BigQuery emulator, and the Redis cluster.
+The startup command generates `.env` with their connection settings:
 
 ```sh
 make compose/up
 make compose/diagnose
 ```
 
-ログでサービスの起動と Redis クラスタの初期化完了を確認してから実行します。
+Check the logs to confirm that the services are ready and the Redis cluster has finished initializing, then run:
 
 ```sh
 make test
 ```
 
-終了後はサービスを停止します。
+Stop the services when you are done:
 
 ```sh
 make compose/down
 ```
 
-`/etc/hosts` に追加した名前も不要になった場合、macOS では
-`make unload/etc/hosts/redis-cluster` で削除できます。Linux では追加した行を直接削除してください。
+On macOS, use `make unload/etc/hosts/redis-cluster` to remove the added `/etc/hosts`
+entries when you no longer need them. On Linux, remove those entries manually.
 
-## 変更後の確認
+## Check your changes
 
 ```sh
 make fmt
@@ -70,9 +70,9 @@ make golangci-lint
 go mod tidy -diff
 ```
 
-`make fmt` は goimports と gci でコードと import を整形します。
-`make tparagen` はテストに `t.Parallel()` を追加する修正用コマンドです。
-CI は公式の golangci-lint Action で整形と `paralleltest` の検査を行い、テストファイルは書き換えません。
+`make fmt` formats code and imports with goimports and gci.
+`make tparagen` adds missing `t.Parallel()` calls to tests.
+CI uses the official golangci-lint Action to check formatting and missing parallel calls with `paralleltest`.
 
-ローカルの golangci-lint を更新する場合は `mise upgrade golangci-lint` を実行します。
-tparagen はルートの `go.mod` で管理し、Dependabot の月次更新対象にしています。
+Update your local golangci-lint with `mise upgrade golangci-lint`.
+tparagen is managed in the root `go.mod` and included in Dependabot's monthly updates.
