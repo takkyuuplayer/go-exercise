@@ -3,7 +3,6 @@
 ![CI](https://github.com/takkyuuplayer/go-exercise/actions/workflows/ci.yml/badge.svg)
 
 This repository explores Go syntax and libraries through tests.
-`tour/` covers language fundamentals, and `test/` contains examples of libraries and external services.
 
 ## Setup
 
@@ -15,12 +14,6 @@ From the repository root, install Go and golangci-lint for local development:
 
 ```sh
 mise install go golangci-lint
-```
-
-To try the language fundamentals, run:
-
-```sh
-go test ./tour
 ```
 
 ## Run the full test suite
