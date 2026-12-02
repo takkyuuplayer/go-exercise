@@ -7,14 +7,26 @@
 Install [mise](https://mise.jdx.dev/) and activate it in your shell, then run:
 
 ```sh
-mise install
+mise install --locked go golangci-lint
 make fmt
 make tparagen
 make golangci-lint
 ```
 
-Formatting and linting use golangci-lint pinned in `mise.toml`.
-Update its version manually; it is not managed by Dependabot.
+`mise.toml` requests Go 1.27 and the latest golangci-lint. `mise.lock` records
+their resolved versions, download URLs and checksums for macOS and Linux on
+arm64 and x64. CI uses the locked golangci-lint; Go in CI continues to use
+`setup-go` with `check-latest`.
+
+To update golangci-lint manually, run the following, validate the change and
+commit `mise.lock`. Dependabot does not update this lockfile.
+
+```sh
+mise lock --bump golangci-lint
+mise install --locked golangci-lint
+make fmt
+make golangci-lint
+```
 
 tparagen is pinned in `go.mod` and `go.sum`; it runs through `go tool tparagen`.
 Its first run builds the tool, and later runs reuse Go's build cache.
