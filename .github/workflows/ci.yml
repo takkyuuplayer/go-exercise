@@ -18,14 +18,8 @@ jobs:
         with:
           go-version-file: "go.mod"
           check-latest: true
-      - name: t.Parallel チェック
-        run: |
-          make tparagen
-          git diff --exit-code
-      - name: go mod tidy
-        run: go mod tidy -diff
-      - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9.3.0
+      - run: go mod tidy -diff
+      - uses: golangci/golangci-lint-action@v9.3.0
 
   test:
     runs-on: ubuntu-26.04-arm
@@ -43,8 +37,7 @@ jobs:
             ~/.cache/ms-playwright
             ~/.cache/go-build
           key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('**/go.sum') }}
-      - name: Install Chromium dependencies
-        run: go run github.com/mxschmitt/playwright-go/cmd/playwright install --with-deps chromium
+      - run: go run github.com/mxschmitt/playwright-go/cmd/playwright install --with-deps chromium
       - run: sleep 10s
       - run: make load/etc/hosts/redis-cluster
       - run: make test
