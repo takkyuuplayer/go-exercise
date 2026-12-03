@@ -5,9 +5,6 @@ SHELL:=/bin/bash
 COMPOSE_PROJECT_NAME:=$(shell basename '$(CURDIR)' | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g')-$(shell printf %s '$(CURDIR)' | shasum | cut -c1-8)
 export COMPOSE_PROJECT_NAME
 
-GOLANGCI_LINT:=golangci-lint
-TPARAGEN:=go tool tparagen
-
 # .env は 2 回生成する:
 #  up 前 … redis のポート変数を .env に埋めて compose の変数補間に渡すため
 #  up 後 … docker が割り当てた mysql/bigquery のホストポートを .env に反映するため
@@ -34,13 +31,13 @@ compose/down:
 	@rm -f .env .env.ports
 
 fmt:
-	$(GOLANGCI_LINT) fmt ./...
+	golangci-lint fmt ./...
 
 golangci-lint:
-	$(GOLANGCI_LINT) run ./...
+	golangci-lint run ./...
 
 tparagen:
-	$(TPARAGEN)
+	go tool tparagen
 
 load/etc/hosts/redis-cluster:
 	@echo "127.0.0.1 redis-cluster-node-1 redis-cluster-node-2 redis-cluster-node-3" | sudo tee -a /etc/hosts
