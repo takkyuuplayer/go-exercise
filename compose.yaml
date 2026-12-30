@@ -11,7 +11,7 @@ services:
     init: true
     image: mysql:26.10.0@sha256:9092489f49fb59c4ba6c1425c6a59f71f864f24bf4339a5a26b718adc7a8b343
     ports:
-      - 3306
+      - "127.0.0.1::3306"
     environment:
       - MYSQL_ALLOW_EMPTY_PASSWORD=yes
       - MYSQL_DATABASE=testdb
@@ -23,28 +23,28 @@ services:
     command: |
       --project=test
     ports:
-      - 9050
+      - "127.0.0.1::9050"
   redis-cluster-node-1:
     <<: *redis-node
     hostname: redis-cluster-node-1
     environment:
       REDIS_PORT: ${REDIS_CLUSTER_NODE_1_PORT}
     ports:
-      - "${REDIS_CLUSTER_NODE_1_PORT}:${REDIS_CLUSTER_NODE_1_PORT}"
+      - "127.0.0.1:${REDIS_CLUSTER_NODE_1_PORT}:${REDIS_CLUSTER_NODE_1_PORT}"
   redis-cluster-node-2:
     <<: *redis-node
     hostname: redis-cluster-node-2
     environment:
       REDIS_PORT: ${REDIS_CLUSTER_NODE_2_PORT}
     ports:
-      - "${REDIS_CLUSTER_NODE_2_PORT}:${REDIS_CLUSTER_NODE_2_PORT}"
+      - "127.0.0.1:${REDIS_CLUSTER_NODE_2_PORT}:${REDIS_CLUSTER_NODE_2_PORT}"
   redis-cluster-node-3:
     <<: *redis-node
     hostname: redis-cluster-node-3
     environment:
       REDIS_PORT: ${REDIS_CLUSTER_NODE_3_PORT}
     ports:
-      - "${REDIS_CLUSTER_NODE_3_PORT}:${REDIS_CLUSTER_NODE_3_PORT}"
+      - "127.0.0.1:${REDIS_CLUSTER_NODE_3_PORT}:${REDIS_CLUSTER_NODE_3_PORT}"
   redis-cluster-init:
     image: redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030
     command: >
